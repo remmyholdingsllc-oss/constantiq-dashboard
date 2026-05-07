@@ -3,195 +3,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1419">
 <title>Constant IQ — Live Shop Dashboard</title>
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0F1419;
-    --bg-2: #0B0F13;
-    --panel: rgba(255,255,255,0.025);
-    --border: rgba(255,255,255,0.06);
-    --text: #E5E7EB;
-    --muted: #6B7280;
-    --dim: #4B5563;
-    --cyan: #67E8F9;
-    --teal: #6EE7B7;
-    --amber: #FCD34D;
-    --red: #FCA5A5;
-  }
-  html, body {
-    background: var(--bg);
-    background-image:
-      radial-gradient(ellipse at top right, rgba(34,211,238,0.04) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom left, rgba(0,255,180,0.03) 0%, transparent 60%);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-feature-settings: 'cv11', 'ss01', 'tnum';
-    min-height: 100vh;
-    letter-spacing: -0.011em;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 28px;
-    border-bottom: 0.5px solid var(--border);
-    position: sticky;
-    top: 0;
-    background: rgba(15,20,25,0.85);
-    backdrop-filter: blur(12px);
-    z-index: 10;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo { width: 32px; height: 32px; }
-  .brand-name { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
-  .brand-name span { color: var(--teal); font-weight: 500; }
-  .brand-sub { font-size: 10px; color: var(--muted); margin-top: 1px; letter-spacing: 0.06em; text-transform: uppercase; }
-  .live { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+/* ───────────────────────────────────────────────────────────────────────────
+   Constant IQ — Dashboard 2.0
+   ─────────────────────────────────────────────────────────────────────────── */
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    padding: 24px 28px 8px;
-  }
-  .stat {
-    padding: 16px 18px;
-    background: var(--panel);
-    border-radius: 12px;
-    box-shadow: inset 0 0 0 0.5px var(--border);
-  }
-  .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; }
-  .stat-value { font-size: 28px; font-weight: 500; margin-top: 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
-  .stat-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
-  .stat-value.green { color: var(--teal); }
-  .stat-value.amber { color: var(--amber); }
-  .stat-value.red { color: var(--red); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 16px;
-    padding: 16px 28px 28px;
-  }
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+:root {
+  --bg: #0F1419;
+  --bg-2: #0B0F13;
+  --bg-elev: #131922;
+  --panel: rgba(255,255,255,0.025);
+  --panel-2: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.12);
+  --text: #E5E7EB;
+  --text-2: #C4C9D2;
+  --muted: #6B7280;
+  --dim: #4B5563;
+  --cyan: #67E8F9;
+  --teal: #6EE7B7;
+  --amber: #FCD34D;
+  --red: #FCA5A5;
+  --red-bg: rgba(252,165,165,0.12);
+  --amber-bg: rgba(252,211,77,0.12);
+  --teal-bg: rgba(110,231,183,0.10);
+  --cyan-bg: rgba(34,211,238,0.10);
+  --shadow-lg: 0 24px 60px rgba(0,0,0,0.5);
+}
 
-  .panel {
-    background: var(--panel);
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 0.5px var(--border);
-    overflow: hidden;
-  }
-  .panel-head {
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 0.5px solid var(--border);
-  }
-  .panel-title { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
-  .panel-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+html, body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at top right, rgba(34,211,238,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(0,255,180,0.03) 0%, transparent 60%);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'cv11', 'ss01', 'tnum';
+  min-height: 100vh;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
 
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 0.5px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(15,20,25,0.85); backdrop-filter: blur(14px);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo { width: 32px; height: 32px; }
+.brand-name { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.brand-name span { color: var(--teal); font-weight: 500; }
+.brand-sub { font-size: 10px; color: var(--muted); margin-top: 1px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.head-right { display: flex; align-items: center; gap: 14px; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 0.5px solid var(--border);
+  padding: 7px 12px; border-radius: 999px; min-width: 240px;
+}
+.search input {
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 13px; flex: 1; min-width: 0;
+}
+.search input::placeholder { color: var(--dim); }
+.search-icon { color: var(--dim); }
+
+.live { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s infinite; }
+.live-dot.stale { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.live-dot.error { background: var(--red); box-shadow: 0 0 8px var(--red); animation: none; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* ─── Tabs ──────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex; gap: 4px; padding: 0 24px;
+  border-bottom: 0.5px solid var(--border);
+  background: rgba(15,20,25,0.6);
+  position: sticky; top: 65px; z-index: 15;
+  backdrop-filter: blur(8px);
+}
+.tab {
+  padding: 13px 20px; font-size: 13px; color: var(--muted);
+  background: transparent; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s cubic-bezier(0.4,0,0.2,1);
+  font-weight: 500; letter-spacing: -0.005em;
+  display: flex; align-items: center; gap: 8px;
+}
+.tab:hover { color: var(--text-2); }
+.tab.active { color: var(--text); border-bottom-color: var(--teal); }
+.tab-badge {
+  background: var(--red-bg); color: var(--red);
+  padding: 1px 7px; border-radius: 999px;
+  font-size: 10px; font-weight: 500; min-width: 18px; text-align: center;
+}
+.tab-badge.zero { background: var(--panel); color: var(--dim); }
+
+/* ─── Tab panels ────────────────────────────────────────────────────────── */
+.tab-panel { display: none; padding: 20px 24px 32px; max-width: 1600px; margin: 0 auto; }
+.tab-panel.active { display: block; }
+
+/* ─── Stats grid ────────────────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.stat {
+  padding: 16px 18px; background: var(--panel);
+  border-radius: 12px; box-shadow: inset 0 0 0 0.5px var(--border);
+  position: relative; overflow: hidden;
+  transition: background 0.15s;
+}
+.stat.clickable { cursor: pointer; }
+.stat.clickable:hover { background: var(--panel-2); }
+.stat-label { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+.stat-value { font-size: 26px; font-weight: 500; margin-top: 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 11px; color: var(--dim); margin-top: 4px; }
+.stat-value.green { color: var(--teal); }
+.stat-value.amber { color: var(--amber); }
+.stat-value.red { color: var(--red); }
+.stat-value.cyan { color: var(--cyan); }
+
+/* ─── Section headers ───────────────────────────────────────────────────── */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 24px 0 12px;
+}
+.section-title { font-size: 14px; font-weight: 500; letter-spacing: -0.015em; color: var(--text); }
+.section-sub { font-size: 11px; color: var(--muted); }
+
+/* ─── Floor: filter chips ───────────────────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip {
+  font-size: 11px; padding: 5px 11px; border-radius: 999px;
+  background: var(--panel); border: 0.5px solid var(--border);
+  color: var(--text-2); cursor: pointer; user-select: none;
+  font-weight: 500; transition: all 0.12s;
+}
+.chip:hover { background: var(--panel-2); }
+.chip.active { background: var(--teal-bg); color: var(--teal); border-color: rgba(110,231,183,0.3); }
+.chip-count { font-variant-numeric: tabular-nums; opacity: 0.7; margin-left: 4px; }
+
+/* ─── Floor: layout split ───────────────────────────────────────────────── */
+.floor-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 16px;
+}
+@media (max-width: 1100px) { .floor-grid { grid-template-columns: 1fr; } }
+
+/* ─── Status group ──────────────────────────────────────────────────────── */
+.status-group { margin-bottom: 18px; }
+.status-group-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: var(--panel-2);
+  border-radius: 10px 10px 0 0;
+  border: 0.5px solid var(--border); border-bottom: none;
+}
+.status-pill-lg {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+  letter-spacing: -0.005em;
+}
+.status-pill-lg.estimate { background: var(--cyan-bg); color: var(--cyan); }
+.status-pill-lg.work     { background: var(--teal-bg); color: var(--teal); }
+.status-pill-lg.complete { background: var(--panel-2); color: var(--muted); }
+.status-pill-lg.unknown  { background: var(--panel); color: var(--dim); }
+.status-group-count { font-size: 11px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+.status-group-body {
+  background: var(--panel);
+  border-radius: 0 0 10px 10px;
+  border: 0.5px solid var(--border); border-top: none;
+  overflow: hidden;
+}
+
+/* ─── RO row ────────────────────────────────────────────────────────────── */
+.ro-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 1.2fr 110px 120px 90px 24px;
+  gap: 14px; align-items: center;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--border);
+  cursor: pointer; transition: background 0.12s;
+}
+.ro-row:hover { background: var(--panel-2); }
+.ro-row:last-child { border-bottom: none; }
+@media (max-width: 720px) {
   .ro-row {
-    display: grid;
-    grid-template-columns: 60px 1fr 1.2fr 100px 110px 80px 28px;
-    gap: 14px;
-    align-items: center;
-    padding: 14px 18px;
-    border-bottom: 0.5px solid var(--border);
-    cursor: pointer;
-    transition: background 0.15s cubic-bezier(0.4,0,0.2,1);
+    grid-template-columns: 1fr 90px;
+    gap: 8px;
   }
-  .ro-row:hover { background: rgba(255,255,255,0.03); }
-  .ro-row:last-child { border-bottom: none; }
+  .ro-row .col-vehicle, .ro-row .col-status, .ro-row .col-chevron { display: none; }
+  .ro-row .col-num { grid-column: 1; font-size: 10px; }
+}
+.col-num { font-size: 11px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.col-customer { min-width: 0; }
+.cust-name { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cust-meta { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.col-vehicle { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.col-status { font-size: 11px; }
+.col-total { font-size: 13px; color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.col-total.big { color: var(--teal); }
+.col-chevron { color: var(--dim); font-size: 14px; text-align: center; }
 
-  .ro-num { font-size: 11px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .ro-customer { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ro-vehicle { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ro-phone { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .ro-total { font-size: 13px; color: var(--teal); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.sla-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
+  letter-spacing: -0.005em;
+}
+.sla-pill.ok { background: var(--teal-bg); color: var(--teal); }
+.sla-pill.warn { background: var(--amber-bg); color: var(--amber); }
+.sla-pill.breach { background: var(--red-bg); color: var(--red); }
+.sla-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-  .ro-status {
-    font-size: 10px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
-    letter-spacing: -0.005em; text-align: center; white-space: nowrap;
-  }
-  .ro-status.estimate { background: rgba(34,211,238,0.1); color: var(--cyan); }
-  .ro-status.work { background: rgba(110,231,183,0.1); color: var(--teal); }
-  .ro-status.complete { background: rgba(255,255,255,0.06); color: var(--muted); }
-  .ro-status.unknown { background: rgba(255,255,255,0.04); color: var(--dim); }
+/* ─── Side panel: alerts feed ──────────────────────────────────────────── */
+.side-panel {
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border);
+  overflow: hidden;
+  height: fit-content;
+  position: sticky; top: 130px;
+  max-height: calc(100vh - 150px);
+  display: flex; flex-direction: column;
+}
+.side-head {
+  padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 0.5px solid var(--border);
+}
+.side-title { font-size: 13px; font-weight: 500; }
+.side-body { overflow-y: auto; flex: 1; }
+.side-body::-webkit-scrollbar { width: 6px; }
+.side-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 
-  .sla-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
-  }
-  .sla-pill.ok { background: rgba(110,231,183,0.1); color: var(--teal); }
-  .sla-pill.warn { background: rgba(252,211,77,0.12); color: var(--amber); }
-  .sla-pill.breach { background: rgba(252,165,165,0.12); color: var(--red); }
-  .sla-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.alert-row {
+  padding: 11px 16px; border-bottom: 0.5px solid var(--border);
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.alert-row:last-child { border-bottom: none; }
+.alert-row.acked { opacity: 0.45; }
+.alert-icon {
+  font-size: 14px; line-height: 1;
+  flex-shrink: 0; padding-top: 1px;
+}
+.alert-body { flex: 1; min-width: 0; }
+.alert-title { font-size: 12px; font-weight: 500; color: var(--text); }
+.alert-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.alert-time { font-size: 10px; color: var(--dim); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.alert-actions { display: flex; gap: 4px; margin-top: 6px; }
+.btn-mini {
+  font-size: 10px; padding: 3px 9px; border-radius: 5px;
+  background: var(--panel-2); border: 0.5px solid var(--border);
+  color: var(--text-2); cursor: pointer; font-weight: 500;
+  transition: all 0.12s;
+}
+.btn-mini:hover { background: var(--border-strong); color: var(--text); }
+.btn-mini.primary { background: var(--teal-bg); color: var(--teal); border-color: rgba(110,231,183,0.3); }
 
-  .ro-chevron { color: var(--dim); font-size: 14px; }
+.empty {
+  padding: 56px 20px; text-align: center; color: var(--dim);
+  font-size: 12px; line-height: 1.5;
+}
+.empty .e-emoji { font-size: 22px; margin-bottom: 8px; }
 
-  .empty { padding: 60px 20px; text-align: center; color: var(--dim); font-size: 13px; }
+/* ─── People tab: advisor cards ─────────────────────────────────────────── */
+.advisor-table {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border); overflow: hidden;
+}
+.advisor-row {
+  display: grid;
+  grid-template-columns: 1.4fr 80px 120px 150px 120px 90px;
+  gap: 14px; align-items: center;
+  padding: 14px 16px; border-bottom: 0.5px solid var(--border);
+  cursor: pointer; transition: background 0.12s;
+}
+.advisor-row.head {
+  background: var(--panel-2); cursor: default;
+  font-size: 10px; color: var(--muted);
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.advisor-row:not(.head):hover { background: var(--panel-2); }
+.advisor-row:last-child { border-bottom: none; }
+.advisor-name { font-size: 13px; font-weight: 500; }
+.advisor-num { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.advisor-money { font-size: 13px; color: var(--teal); font-variant-numeric: tabular-nums; font-weight: 500; }
+.advisor-rate {
+  font-size: 11px; padding: 4px 11px; border-radius: 999px;
+  display: inline-block; font-weight: 500; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.advisor-rate.good { background: var(--teal-bg); color: var(--teal); }
+.advisor-rate.mid { background: var(--amber-bg); color: var(--amber); }
+.advisor-rate.bad { background: var(--red-bg); color: var(--red); }
+.advisor-rate.na { background: var(--panel); color: var(--dim); }
+@media (max-width: 720px) {
+  .advisor-row { grid-template-columns: 1fr 90px 90px; }
+  .advisor-row .col-7d-ros, .advisor-row .col-7d-posted, .advisor-row .col-rate { display: none; }
+}
 
-  /* Side panel — calls feed */
-  .call-row { padding: 14px 18px; border-bottom: 0.5px solid var(--border); }
-  .call-row:last-child { border-bottom: none; }
-  .call-head { display: flex; align-items: center; gap: 8px; }
-  .call-dir { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; letter-spacing: -0.005em; }
-  .call-dir.in { background: rgba(34,211,238,0.1); color: var(--cyan); }
-  .call-dir.out { background: rgba(110,231,183,0.1); color: var(--teal); }
-  .call-dir.miss { background: rgba(252,165,165,0.12); color: var(--red); }
-  .call-num { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .call-time { font-size: 10px; color: var(--dim); margin-left: auto; }
-  .call-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .call-link { font-size: 10px; color: var(--cyan); margin-top: 4px; cursor: pointer; }
+/* ─── Pulse tab ─────────────────────────────────────────────────────────── */
+.pulse-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 16px;
+}
+@media (max-width: 1100px) { .pulse-grid { grid-template-columns: 1fr; } }
 
-  /* Modal */
-  .modal-bg {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
-    z-index: 50;
-    align-items: flex-start; justify-content: center;
-    padding: 60px 20px 20px;
-    overflow-y: auto;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--bg-2);
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 0.5px var(--border), 0 24px 60px rgba(0,0,0,0.5);
-    width: 100%;
-    max-width: 720px;
-    overflow: hidden;
-  }
-  .modal-head { padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
-  .modal-customer { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
-  .modal-vehicle { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .modal-meta { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-  .modal-chip { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--text); font-variant-numeric: tabular-nums; }
-  .modal-section { padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
-  .modal-section:last-child { border-bottom: none; }
-  .modal-section h3 { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-  .modal-close {
-    position: absolute; top: 16px; right: 16px;
-    background: transparent; border: none; color: var(--muted);
-    width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 18px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .modal-close:hover { background: rgba(255,255,255,0.06); color: var(--text); }
-  .modal { position: relative; }
+.timeline {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border); overflow: hidden;
+}
+.timeline-row {
+  display: grid; grid-template-columns: 80px 32px 1fr;
+  gap: 12px; padding: 11px 16px; align-items: flex-start;
+  border-bottom: 0.5px solid var(--border);
+}
+.timeline-row:last-child { border-bottom: none; }
+.timeline-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.timeline-icon {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+}
+.timeline-icon.alert { background: var(--red-bg); }
+.timeline-icon.call { background: var(--cyan-bg); }
+.timeline-icon.call.miss { background: var(--red-bg); }
+.timeline-icon.call.out { background: var(--teal-bg); }
+.timeline-text { font-size: 12px; color: var(--text-2); padding-top: 4px; }
+.timeline-text strong { color: var(--text); font-weight: 500; }
+.timeline-text .tl-meta { color: var(--muted); font-size: 11px; margin-top: 2px; display: block; }
 
-  .sla-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0; border-bottom: 0.5px solid var(--border);
-  }
-  .sla-row:last-child { border-bottom: none; }
-  .sla-name { font-size: 13px; }
-  .sla-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.spark-card {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border);
+  padding: 16px;
+}
+.spark-card h3 {
+  font-size: 11px; color: var(--muted); font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px;
+}
+.spark-value { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+.spark-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.spark-svg { width: 100%; height: 60px; margin-top: 12px; }
+
+.followup-card {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border);
+  padding: 14px 16px; margin-bottom: 8px;
+}
+.followup-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.followup-amount { font-size: 14px; color: var(--red); font-weight: 500; font-variant-numeric: tabular-nums; }
+.followup-when { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.followup-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.followup-meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.followup-actions { display: flex; gap: 6px; }
+
+/* ─── Modal ─────────────────────────────────────────────────────────────── */
+.modal-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  z-index: 50; align-items: flex-start; justify-content: center;
+  padding: 60px 20px 20px; overflow-y: auto;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--bg-2); border-radius: 14px;
+  box-shadow: inset 0 0 0 0.5px var(--border-strong), var(--shadow-lg);
+  width: 100%; max-width: 720px; overflow: hidden; position: relative;
+}
+.modal-head { padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
+.modal-customer { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.modal-vehicle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.modal-meta { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.modal-chip {
+  font-size: 11px; padding: 4px 10px; border-radius: 999px;
+  background: var(--panel-2); color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.modal-section { padding: 18px 24px; border-bottom: 0.5px solid var(--border); }
+.modal-section:last-child { border-bottom: none; }
+.modal-section h3 {
+  font-size: 11px; color: var(--muted); font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+}
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  background: transparent; border: none; color: var(--muted);
+  width: 30px; height: 30px; border-radius: 6px;
+  font-size: 20px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: var(--panel-2); color: var(--text); }
+.kv-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 0.5px solid var(--border);
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-label { font-size: 13px; }
+.kv-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -211,50 +432,115 @@
     </svg>
     <div>
       <div class="brand-name">Constant <span>IQ</span></div>
-      <div class="brand-sub">Live Shop Dashboard</div>
+      <div class="brand-sub">B&amp;L Tire and Automotive</div>
     </div>
   </div>
-  <div class="live"><span class="live-dot"></span><span id="live-text">Connected</span></div>
+  <div class="head-right">
+    <div class="search">
+      <span class="search-icon">⌕</span>
+      <input id="search-input" type="text" placeholder="Search RO #, customer, phone, vehicle…" autocomplete="off">
+    </div>
+    <div class="live"><span class="live-dot" id="live-dot"></span><span id="live-text">Connecting…</span></div>
+  </div>
 </header>
 
-<div class="stats">
-  <div class="stat">
-    <div class="stat-label">Active ROs</div>
-    <div class="stat-value" id="stat-active">—</div>
-    <div class="stat-sub" id="stat-active-sub">in shop</div>
+<nav class="tabs">
+  <button class="tab active" data-tab="floor">
+    Floor
+    <span class="tab-badge zero" id="badge-floor">0</span>
+  </button>
+  <button class="tab" data-tab="people">
+    People
+  </button>
+  <button class="tab" data-tab="pulse">
+    Pulse
+  </button>
+</nav>
+
+<!-- ═══════════════════ FLOOR TAB ═══════════════════ -->
+<div class="tab-panel active" id="panel-floor">
+  <div class="stats" id="floor-stats">
+    <!-- populated by render -->
   </div>
-  <div class="stat">
-    <div class="stat-label">SLAs On Track</div>
-    <div class="stat-value green" id="stat-ok">—</div>
-    <div class="stat-sub">within target</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">SLA Warnings</div>
-    <div class="stat-value amber" id="stat-warn">—</div>
-    <div class="stat-sub">approaching breach</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">SLA Breaches</div>
-    <div class="stat-value red" id="stat-breach">—</div>
-    <div class="stat-sub">over target</div>
+
+  <div class="floor-grid">
+    <div>
+      <div class="section-head">
+        <div class="section-title" id="ro-section-title">Repair Orders</div>
+        <div class="section-sub" id="ro-section-sub">—</div>
+      </div>
+      <div class="chips" id="floor-chips"></div>
+      <div id="ro-groups">
+        <div class="empty">
+          <div class="e-emoji">⏳</div>
+          Loading repair orders…
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="side-head">
+        <div class="side-title">Live Alerts</div>
+        <div class="section-sub" id="alerts-count">—</div>
+      </div>
+      <div class="side-body" id="alerts-feed">
+        <div class="empty">
+          <div class="e-emoji">🔔</div>
+          No alerts yet.<br>They'll appear here as they fire.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="grid">
-  <div class="panel">
-    <div class="panel-head">
-      <div class="panel-title">Repair Orders</div>
-      <div class="panel-count" id="ro-count">—</div>
-    </div>
-    <div id="ro-list"><div class="empty">Loading…</div></div>
+<!-- ═══════════════════ PEOPLE TAB ═══════════════════ -->
+<div class="tab-panel" id="panel-people">
+  <div class="section-head">
+    <div class="section-title">Advisor Performance</div>
+    <div class="section-sub">Today, with 7-day context</div>
   </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <div class="panel-title">Recent Calls</div>
-      <div class="panel-count" id="call-count">—</div>
+  <div class="advisor-table" id="advisor-table">
+    <div class="empty">
+      <div class="e-emoji">⏳</div>
+      Loading advisor data…
     </div>
-    <div id="call-list"><div class="empty">Loading…</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PULSE TAB ═══════════════════ -->
+<div class="tab-panel" id="panel-pulse">
+  <div class="pulse-grid">
+    <div>
+      <div class="section-head">
+        <div class="section-title">Activity Timeline</div>
+        <div class="section-sub" id="timeline-sub">Last 7 days</div>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="empty">
+          <div class="e-emoji">⏳</div>
+          Loading timeline…
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="spark-card" id="posted-spark">
+        <h3>Posted $ — Last 7 Days</h3>
+        <div class="spark-value" id="posted-total">—</div>
+        <div class="spark-sub" id="posted-trend">—</div>
+        <svg class="spark-svg" id="spark-svg" viewBox="0 0 200 60" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="section-head" style="margin-top: 24px;">
+        <div class="section-title">Decline Followups</div>
+        <div class="section-sub" id="followup-count">—</div>
+      </div>
+      <div id="followups">
+        <div class="empty" style="padding:30px 20px;">
+          <div style="font-size:12px;color:var(--dim)">No declined-job followups pending</div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -263,162 +549,578 @@
 </div>
 
 <script>
-const API = 'https://constantiq-server-production.up.railway.app';
+/* ───────────────────────────────────────────────────────────────────────────
+   Constant IQ Dashboard — Application logic
+   ─────────────────────────────────────────────────────────────────────────── */
 
-let lastROs = [];
-let lastCalls = [];
-let lastSLAs = [];
+// API base. Override via ?api=URL for local dev.
+const API = new URLSearchParams(location.search).get('api') ||
+            'https://constantiq-server-production.up.railway.app';
 
-async function fetchAll() {
-  try {
-    const [ros, calls, slas] = await Promise.all([
-      fetch(API + '/api/ros').then(r => r.json()),
-      fetch(API + '/api/calls').then(r => r.json()),
-      fetch(API + '/api/slas/active').then(r => r.json())
-    ]);
-    lastROs = ros.ros || [];
-    lastCalls = calls.calls || [];
-    lastSLAs = slas.active || [];
-    render();
-    document.getElementById('live-text').textContent = 'Connected · ' + new Date().toLocaleTimeString();
-  } catch (err) {
-    document.getElementById('live-text').textContent = 'Connection error';
-  }
+// State
+const state = {
+  tab: localStorage.getItem('ciq.tab') || 'floor',
+  floor: { stats: {}, alerts: [], ros: [], calls: [], slas: [] },
+  people: { advisors: [] },
+  pulse: { activity: [], posted_series: [], decline_followups: [] },
+  filters: { status: null, advisor: null, sla: null, search: '' },
+  lastFetched: 0,
+  conn: 'connecting', // 'connected' | 'stale' | 'error'
+};
+
+/* ─── Formatting helpers ─────────────────────────────────────────────────── */
+const fmt = {
+  money(v, opts = {}) {
+    const n = Number(v) || 0;
+    if (n === 0 && opts.dashOnZero !== false) return '—';
+    if (opts.compact && n >= 1000) {
+      return '$' + (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k';
+    }
+    return '$' + n.toFixed(opts.decimals ?? 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  },
+  phone(p) {
+    if (!p) return '';
+    const d = String(p).replace(/\D/g, '').slice(-10);
+    if (d.length !== 10) return p;
+    return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+  },
+  vehicle(ro) {
+    return [ro.vehicle_year, ro.vehicle_make, ro.vehicle_model].filter(Boolean).join(' ') || '—';
+  },
+  ago(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 30) return 'just now';
+    if (diffSec < 60) return diffSec + 's ago';
+    const m = Math.floor(diffSec / 60);
+    if (m < 60) return m + 'm ago';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + 'h ago';
+    const days = Math.floor(h / 24);
+    if (days < 7) return days + 'd ago';
+    return d.toLocaleDateString();
+  },
+  time(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  },
+};
+
+const ALERT_META = {
+  ro_big_ticket:           { icon: '💰', label: 'Big Ticket' },
+  inbound_call_with_ro:    { icon: '📞', label: 'Inbound + RO' },
+  ro_declined:             { icon: '❌', label: 'Declined Jobs' },
+  missed_call_no_callback: { icon: '📵', label: 'Missed Call' },
+  estimate_no_call_followup: { icon: '⏰', label: 'Estimate — no call' },
+  dvi_no_estimate:         { icon: '🔧', label: 'DVI — no estimate' },
+  authorization_no_parts:  { icon: '📦', label: 'Auth — no parts' },
+  idle_job:                { icon: '🛑', label: 'Idle Job' },
+};
+
+/* ─── Status grouping ────────────────────────────────────────────────────── */
+function statusBucket(status) {
+  if (!status) return { key: 'unknown', label: 'Unknown', cls: 'unknown' };
+  const s = String(status).toLowerCase();
+  if (/estimate|quote/.test(s)) return { key: 'estimate', label: 'Estimate', cls: 'estimate' };
+  if (/authoriz|approv/.test(s)) return { key: 'authorized', label: 'Authorized', cls: 'estimate' };
+  if (/work|progress|repair|service/.test(s)) return { key: 'work', label: 'In Progress', cls: 'work' };
+  if (/ready|pickup|wait.*pick/.test(s)) return { key: 'ready', label: 'Ready for Pickup', cls: 'work' };
+  if (/parts/.test(s)) return { key: 'parts', label: 'Waiting on Parts', cls: 'estimate' };
+  if (/customer/.test(s)) return { key: 'customer', label: 'Waiting on Customer', cls: 'estimate' };
+  if (/complete|finalized|paid|posted/.test(s)) return { key: 'complete', label: 'Complete', cls: 'complete' };
+  return { key: 'unknown', label: status, cls: 'unknown' };
 }
 
-function statusClass(status) {
-  if (!status) return 'unknown';
-  const s = status.toLowerCase();
-  if (s.includes('estimate')) return 'estimate';
-  if (s.includes('work') || s.includes('progress')) return 'work';
-  if (s.includes('complete') || s.includes('finalized')) return 'complete';
-  return 'unknown';
-}
-
-function fmtPhone(p) {
-  if (!p) return '';
-  const d = p.replace(/\D/g, '').slice(-10);
-  if (d.length !== 10) return p;
-  return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
-}
-
-function fmtMoney(v) {
-  if (!v || v === '0.00') return '—';
-  const n = parseFloat(v);
-  return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-
-function fmtTime(iso) {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  const now = new Date();
-  const diffMin = Math.floor((now - d) / 60000);
-  if (diffMin < 1) return 'just now';
-  if (diffMin < 60) return diffMin + 'm ago';
-  if (diffMin < 1440) return Math.floor(diffMin/60) + 'h ago';
-  return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-}
+const STATUS_ORDER = ['estimate','authorized','parts','customer','work','ready','complete','unknown'];
 
 function slaForRO(roId) {
-  return lastSLAs.filter(s => s.ro_id === roId);
+  const id = Number(roId);
+  return state.floor.slas.filter(s => Number(s.ro_id) === id);
 }
-
 function slaPillForRO(roId) {
   const slas = slaForRO(roId);
   if (!slas.length) return '<span class="sla-pill ok"><span class="sla-dot"></span>OK</span>';
-  const breaches = slas.filter(s => s.status === 'breached').length;
-  const warns = slas.filter(s => s.status === 'warning').length;
-  if (breaches > 0) return `<span class="sla-pill breach"><span class="sla-dot"></span>${breaches} breach</span>`;
-  if (warns > 0) return `<span class="sla-pill warn"><span class="sla-dot"></span>${warns} warning</span>`;
+  const breach = slas.filter(s => s.status === 'breached').length;
+  const warn = slas.filter(s => s.status === 'warning').length;
+  if (breach > 0) return `<span class="sla-pill breach"><span class="sla-dot"></span>${breach} breach</span>`;
+  if (warn > 0)   return `<span class="sla-pill warn"><span class="sla-dot"></span>${warn} warning</span>`;
   return '<span class="sla-pill ok"><span class="sla-dot"></span>On track</span>';
 }
 
-function render() {
-  // Stats
-  const active = lastROs.filter(r => !/complete|finalized/i.test(r.status || '')).length;
-  document.getElementById('stat-active').textContent = active;
-  document.getElementById('stat-active-sub').textContent = lastROs.length + ' total';
+/* ─── Data fetching ──────────────────────────────────────────────────────── */
+async function fetchJSON(path) {
+  const r = await fetch(API + path, { credentials: 'omit' });
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.json();
+}
 
-  const ok = lastSLAs.filter(s => s.status === 'active').length;
-  const warn = lastSLAs.filter(s => s.status === 'warning').length;
-  const breach = lastSLAs.filter(s => s.status === 'breached').length;
-  document.getElementById('stat-ok').textContent = ok;
-  document.getElementById('stat-warn').textContent = warn;
-  document.getElementById('stat-breach').textContent = breach;
+async function refreshFloor() {
+  try {
+    const d = await fetchJSON('/api/dashboard/floor');
+    state.floor = {
+      stats: d.stats || {},
+      alerts: d.alerts || [],
+      ros: d.ros || [],
+      calls: d.calls || [],
+      slas: d.slas || [],
+    };
+    state.lastFetched = Date.now();
+    setConn('connected');
+    if (state.tab === 'floor') renderFloor();
+    updateBadges();
+  } catch (e) { setConn('error'); }
+}
+async function refreshPeople() {
+  try {
+    const d = await fetchJSON('/api/dashboard/people');
+    state.people = { advisors: d.advisors || [] };
+    if (state.tab === 'people') renderPeople();
+  } catch (e) {}
+}
+async function refreshPulse() {
+  try {
+    const d = await fetchJSON('/api/dashboard/pulse?days=7');
+    state.pulse = {
+      activity: d.activity || [],
+      posted_series: d.posted_series || [],
+      decline_followups: d.decline_followups || [],
+    };
+    if (state.tab === 'pulse') renderPulse();
+  } catch (e) {}
+}
 
-  // RO list
-  const roList = document.getElementById('ro-list');
-  document.getElementById('ro-count').textContent = lastROs.length + ' total';
-  if (!lastROs.length) {
-    roList.innerHTML = '<div class="empty">No repair orders yet. Open one in Tekmetric to populate.</div>';
-  } else {
-    roList.innerHTML = lastROs.map(ro => `
-      <div class="ro-row" onclick="openRO('${ro.id}')">
-        <div class="ro-num">#${ro.ro_number || '—'}</div>
-        <div>
-          <div class="ro-customer">${ro.customer_name || '—'}</div>
-          <div class="ro-phone">${fmtPhone(ro.customer_phone)}</div>
-        </div>
-        <div class="ro-vehicle">${[ro.vehicle_year, ro.vehicle_make, ro.vehicle_model].filter(Boolean).join(' ') || '—'}</div>
-        <div class="ro-status ${statusClass(ro.status)}">${ro.status || 'Unknown'}</div>
-        <div>${slaPillForRO(parseInt(ro.id))}</div>
-        <div class="ro-total">${fmtMoney(ro.total)}</div>
-        <div class="ro-chevron">›</div>
-      </div>
-    `).join('');
+async function refreshAll() {
+  await Promise.all([refreshFloor(), refreshPeople(), refreshPulse()]);
+}
+
+/* ─── Connection status ──────────────────────────────────────────────────── */
+function setConn(s) {
+  state.conn = s;
+  const dot = document.getElementById('live-dot');
+  const txt = document.getElementById('live-text');
+  dot.className = 'live-dot' + (s === 'stale' ? ' stale' : s === 'error' ? ' error' : '');
+  if (s === 'connected') txt.textContent = 'Live · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  else if (s === 'stale') txt.textContent = 'Reconnecting…';
+  else if (s === 'error') txt.textContent = 'Offline — retrying';
+  else txt.textContent = 'Connecting…';
+}
+
+/* ─── SSE + polling fallback ────────────────────────────────────────────── */
+let evtSource = null;
+let evtRetry = 0;
+let pollHandle = null;
+
+function startSSE() {
+  if (typeof EventSource === 'undefined') return startPolling();
+  try {
+    evtSource = new EventSource(API + '/api/events');
+    evtSource.addEventListener('open', () => { evtRetry = 0; if (pollHandle) { clearInterval(pollHandle); pollHandle = null; } });
+    evtSource.addEventListener('hello', () => { setConn('connected'); });
+    evtSource.addEventListener('tick', () => { refreshFloor(); });
+    evtSource.addEventListener('error', () => {
+      evtSource.close(); evtSource = null;
+      setConn('stale');
+      const wait = Math.min(30000, 2000 * Math.pow(2, evtRetry++));
+      // Fall back to polling and try SSE again later
+      startPolling();
+      setTimeout(startSSE, wait);
+    });
+  } catch (e) { startPolling(); }
+}
+
+function startPolling() {
+  if (pollHandle) return;
+  pollHandle = setInterval(() => refreshFloor(), 10000);
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+function setTab(name) {
+  state.tab = name;
+  localStorage.setItem('ciq.tab', name);
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  if (name === 'people') renderPeople();
+  if (name === 'pulse') renderPulse();
+  if (name === 'floor') renderFloor();
+}
+
+/* ─── FLOOR rendering ─────────────────────────────────────────────────────── */
+function renderFloor() {
+  renderFloorStats();
+  renderFloorChips();
+  renderFloorROs();
+  renderAlertsFeed();
+}
+
+function renderFloorStats() {
+  const s = state.floor.stats;
+  const html = [
+    statCard('$ At Risk', fmt.money(s.money_at_risk, { compact: true, dashOnZero: false }),
+             (s.money_at_risk || 0) > 0 ? 'red' : '', 'across breached SLAs'),
+    statCard('Customers Waiting', String(s.customers_waiting || 0),
+             (s.customers_waiting || 0) > 2 ? 'amber' : '', 'in same status >2hr'),
+    statCard('Calls Unreturned', String(s.calls_unreturned || 0),
+             (s.calls_unreturned || 0) > 0 ? 'red' : 'green', 'today, missed inbound'),
+    statCard('Posted Today', fmt.money(s.posted_today, { compact: true, dashOnZero: false }),
+             'green', `${s.posted_today_count || 0} ROs`),
+    statCard('Declined Today', fmt.money(s.declined_today, { compact: true, dashOnZero: false }),
+             (s.declined_today || 0) > 0 ? 'amber' : '', `${s.declined_today_count || 0} declines`),
+  ].join('');
+  document.getElementById('floor-stats').innerHTML = html;
+}
+function statCard(label, value, cls, sub) {
+  return `<div class="stat">
+    <div class="stat-label">${label}</div>
+    <div class="stat-value ${cls}">${value}</div>
+    <div class="stat-sub">${sub}</div>
+  </div>`;
+}
+
+function renderFloorChips() {
+  // Build status chips with counts
+  const counts = {};
+  for (const ro of state.floor.ros) {
+    const b = statusBucket(ro.status);
+    counts[b.key] = (counts[b.key] || 0) + 1;
+  }
+  const chips = [
+    `<div class="chip ${!state.filters.status && !state.filters.sla ? 'active' : ''}" data-filter="all">All<span class="chip-count">${state.floor.ros.length}</span></div>`,
+    `<div class="chip ${state.filters.sla === 'breach' ? 'active' : ''}" data-filter="sla:breach">Breached<span class="chip-count">${state.floor.slas.filter(s => s.status === 'breached').length}</span></div>`,
+    `<div class="chip ${state.filters.sla === 'warn' ? 'active' : ''}" data-filter="sla:warn">Warning<span class="chip-count">${state.floor.slas.filter(s => s.status === 'warning').length}</span></div>`,
+  ];
+  for (const k of STATUS_ORDER) {
+    if (k === 'complete' || k === 'unknown') continue;
+    if (!counts[k]) continue;
+    const label = statusBucket({status: k}).label || k;
+    const map = { estimate: 'Estimate', authorized: 'Authorized', parts: 'Parts', customer: 'Customer', work: 'In Progress', ready: 'Ready' };
+    chips.push(`<div class="chip ${state.filters.status === k ? 'active' : ''}" data-filter="status:${k}">${map[k] || k}<span class="chip-count">${counts[k]}</span></div>`);
+  }
+  document.getElementById('floor-chips').innerHTML = chips.join('');
+  document.querySelectorAll('#floor-chips .chip').forEach(el => {
+    el.addEventListener('click', () => {
+      const f = el.dataset.filter;
+      if (f === 'all') { state.filters.status = null; state.filters.sla = null; }
+      else if (f.startsWith('status:')) { state.filters.status = (state.filters.status === f.slice(7)) ? null : f.slice(7); state.filters.sla = null; }
+      else if (f.startsWith('sla:'))    { state.filters.sla    = (state.filters.sla    === f.slice(4)) ? null : f.slice(4); state.filters.status = null; }
+      renderFloor();
+    });
+  });
+}
+
+function renderFloorROs() {
+  // Filter ROs
+  let ros = state.floor.ros.slice();
+  const search = state.filters.search.toLowerCase();
+  if (search) {
+    ros = ros.filter(r => {
+      const haystack = [
+        r.ro_number, r.customer_name, r.customer_phone,
+        r.vehicle_year, r.vehicle_make, r.vehicle_model, r.service_writer
+      ].filter(Boolean).join(' ').toLowerCase();
+      return haystack.includes(search);
+    });
+  }
+  if (state.filters.status) {
+    ros = ros.filter(r => statusBucket(r.status).key === state.filters.status);
+  }
+  if (state.filters.sla) {
+    const breachROIds = new Set(state.floor.slas.filter(s => state.filters.sla === 'breach' ? s.status === 'breached' : s.status === 'warning').map(s => Number(s.ro_id)));
+    ros = ros.filter(r => breachROIds.has(Number(r.id)));
   }
 
-  // Calls
-  const callList = document.getElementById('call-list');
-  document.getElementById('call-count').textContent = lastCalls.length + ' total';
-  if (!lastCalls.length) {
-    callList.innerHTML = '<div class="empty">No calls yet. Configure Dialpad webhooks to populate.</div>';
-  } else {
-    callList.innerHTML = lastCalls.slice(0, 30).map(c => {
-      const cls = c.was_missed ? 'miss' : (c.direction === 'inbound' ? 'in' : 'out');
-      const label = c.was_missed ? 'MISSED' : (c.direction === 'inbound' ? 'IN' : 'OUT');
-      const matched = c.ro_id ? `<div class="call-link">→ Matched to RO</div>` : '';
+  // Skip completed unless explicitly filtered
+  if (!state.filters.status) {
+    ros = ros.filter(r => statusBucket(r.status).key !== 'complete');
+  }
+
+  document.getElementById('ro-section-sub').textContent = `${ros.length} of ${state.floor.ros.length}`;
+
+  if (!ros.length) {
+    document.getElementById('ro-groups').innerHTML = `
+      <div class="empty">
+        <div class="e-emoji">${state.filters.search || state.filters.status || state.filters.sla ? '🔍' : '✓'}</div>
+        ${state.filters.search ? `No matches for "${state.filters.search}"` :
+          state.filters.status || state.filters.sla ? 'No ROs match the current filter.' :
+          'No active repair orders.'}
+      </div>`;
+    return;
+  }
+
+  // Group by status bucket
+  const groups = {};
+  for (const ro of ros) {
+    const b = statusBucket(ro.status);
+    if (!groups[b.key]) groups[b.key] = { bucket: b, items: [] };
+    groups[b.key].items.push(ro);
+  }
+
+  const html = STATUS_ORDER
+    .filter(k => groups[k] && groups[k].items.length)
+    .map(k => {
+      const g = groups[k];
+      // Sort within group: breaches first, then warnings, then by time
+      g.items.sort((a, b) => {
+        const aSlas = slaForRO(a.id), bSlas = slaForRO(b.id);
+        const aBad = aSlas.filter(s => s.status === 'breached').length;
+        const bBad = bSlas.filter(s => s.status === 'breached').length;
+        if (aBad !== bBad) return bBad - aBad;
+        const aWarn = aSlas.filter(s => s.status === 'warning').length;
+        const bWarn = bSlas.filter(s => s.status === 'warning').length;
+        if (aWarn !== bWarn) return bWarn - aWarn;
+        return new Date(b.time_in) - new Date(a.time_in);
+      });
       return `
-        <div class="call-row">
-          <div class="call-head">
-            <span class="call-dir ${cls}">${label}</span>
-            <span class="call-num">${fmtPhone(c.external_number)}</span>
-            <span class="call-time">${fmtTime(c.started_at)}</span>
+        <div class="status-group">
+          <div class="status-group-head">
+            <span class="status-pill-lg ${g.bucket.cls}">${g.bucket.label}</span>
+            <span class="status-group-count">${g.items.length}</span>
           </div>
-          <div class="call-meta">${c.internal_user || ''} ${c.duration_seconds ? '· ' + c.duration_seconds + 's' : ''}</div>
-          ${matched}
+          <div class="status-group-body">
+            ${g.items.map(roRow).join('')}
+          </div>
         </div>
       `;
     }).join('');
-  }
+  document.getElementById('ro-groups').innerHTML = html;
 }
 
+function roRow(ro) {
+  const total = Number(ro.total) || 0;
+  return `<div class="ro-row" onclick="openRO('${ro.id}')">
+    <div class="col-num">#${ro.ro_number || '—'}</div>
+    <div class="col-customer">
+      <div class="cust-name">${escapeHtml(ro.customer_name || '—')}</div>
+      <div class="cust-meta">${ro.service_writer ? escapeHtml(ro.service_writer) + ' · ' : ''}${fmt.phone(ro.customer_phone)}</div>
+    </div>
+    <div class="col-vehicle">${escapeHtml(fmt.vehicle(ro))}</div>
+    <div class="col-status">${ro.status ? '<span class="sla-pill ok" style="background:var(--panel-2);color:var(--text-2)">' + escapeHtml(ro.status) + '</span>' : ''}</div>
+    <div>${slaPillForRO(ro.id)}</div>
+    <div class="col-total ${total >= 2000 ? 'big' : ''}">${fmt.money(total)}</div>
+    <div class="col-chevron">›</div>
+  </div>`;
+}
+
+function renderAlertsFeed() {
+  const list = state.floor.alerts;
+  document.getElementById('alerts-count').textContent = `${list.filter(a => a.status === 'sent').length} active`;
+  if (!list.length) {
+    document.getElementById('alerts-feed').innerHTML = `
+      <div class="empty">
+        <div class="e-emoji">🔔</div>
+        No alerts yet.<br>They'll appear here as they fire.
+      </div>`;
+    return;
+  }
+  document.getElementById('alerts-feed').innerHTML = list.map(a => {
+    const meta = ALERT_META[a.kind] || { icon: '•', label: a.kind };
+    const acked = a.status === 'acked';
+    const roLine = a.ro_number ? `RO #${a.ro_number} · ${escapeHtml(a.customer_name || '—')}` : '';
+    return `<div class="alert-row ${acked ? 'acked' : ''}">
+      <div class="alert-icon">${meta.icon}</div>
+      <div class="alert-body">
+        <div class="alert-title">${meta.label}</div>
+        <div class="alert-meta">${roLine}</div>
+        <div class="alert-time">${fmt.ago(a.created_at)}</div>
+        ${!acked ? `
+          <div class="alert-actions">
+            ${a.ro_id ? `<button class="btn-mini primary" onclick="event.stopPropagation();openRO('${a.ro_id}')">Open RO</button>` : ''}
+            <button class="btn-mini" onclick="event.stopPropagation();ackAlert(${a.id})">Ack</button>
+          </div>
+        ` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function ackAlert(id) {
+  await fetch(API + '/api/alerts/' + id + '/ack', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user: 'dashboard' }),
+  }).catch(() => {});
+  await refreshFloor();
+}
+
+function updateBadges() {
+  const n = state.floor.alerts.filter(a => a.status === 'sent').length;
+  const badge = document.getElementById('badge-floor');
+  badge.textContent = n;
+  badge.classList.toggle('zero', n === 0);
+}
+
+/* ─── PEOPLE rendering ───────────────────────────────────────────────────── */
+function renderPeople() {
+  const advisors = state.people.advisors;
+  if (!advisors.length) {
+    document.getElementById('advisor-table').innerHTML = `
+      <div class="empty">
+        <div class="e-emoji">👥</div>
+        No advisor data yet.
+      </div>`;
+    return;
+  }
+  const head = `<div class="advisor-row head">
+    <div>Advisor</div>
+    <div>Today</div>
+    <div>Posted Today</div>
+    <div class="col-rate">SLA Rate</div>
+    <div class="col-7d-posted">Posted 7d</div>
+    <div class="col-7d-ros">ROs 7d</div>
+  </div>`;
+  const rows = advisors.map(a => {
+    const rateCls = a.sla_rate == null ? 'na' : (a.sla_rate >= 90 ? 'good' : a.sla_rate >= 70 ? 'mid' : 'bad');
+    const rateText = a.sla_rate == null ? '—' : a.sla_rate + '%';
+    return `<div class="advisor-row" onclick="filterByAdvisor('${escapeAttr(a.advisor)}')">
+      <div class="advisor-name">${escapeHtml(a.advisor)}</div>
+      <div class="advisor-num">${a.ros_today}</div>
+      <div class="advisor-money">${fmt.money(a.posted_today, { compact: true, dashOnZero: false })}</div>
+      <div class="col-rate"><span class="advisor-rate ${rateCls}">${rateText}${a.sla_breaches ? ' · ' + a.sla_breaches + ' breach' : ''}</span></div>
+      <div class="col-7d-posted advisor-money">${fmt.money(a.posted_7d, { compact: true, dashOnZero: false })}</div>
+      <div class="col-7d-ros advisor-num">${a.ros_7d}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('advisor-table').innerHTML = head + rows;
+}
+
+function filterByAdvisor(name) {
+  state.filters.search = name;
+  document.getElementById('search-input').value = name;
+  setTab('floor');
+}
+
+/* ─── PULSE rendering ────────────────────────────────────────────────────── */
+function renderPulse() {
+  renderPostedSpark();
+  renderTimeline();
+  renderFollowups();
+}
+
+function renderPostedSpark() {
+  const series = state.pulse.posted_series.slice().sort((a,b) => new Date(a.day) - new Date(b.day));
+  const total = series.reduce((s, d) => s + Number(d.total), 0);
+  document.getElementById('posted-total').textContent = fmt.money(total, { dashOnZero: false });
+  if (series.length < 2) {
+    document.getElementById('posted-trend').textContent = `${series.length} day(s) of data`;
+    document.getElementById('spark-svg').innerHTML = '';
+    return;
+  }
+  const lastIdx = series.length - 1;
+  const today = Number(series[lastIdx].total);
+  const lastWeekSame = series.length >= 8 ? Number(series[lastIdx - 7].total) : null;
+  let trend = `Today ${fmt.money(today, { dashOnZero: false })}`;
+  if (lastWeekSame != null && lastWeekSame > 0) {
+    const pct = Math.round(((today - lastWeekSame) / lastWeekSame) * 100);
+    trend += ` · ${pct >= 0 ? '+' : ''}${pct}% vs same day LW`;
+  }
+  document.getElementById('posted-trend').textContent = trend;
+
+  const max = Math.max(...series.map(d => Number(d.total)), 1);
+  const w = 200, h = 60, pad = 4;
+  const xStep = (w - pad * 2) / Math.max(series.length - 1, 1);
+  const points = series.map((d, i) => {
+    const x = pad + i * xStep;
+    const y = h - pad - (Number(d.total) / max) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const lastX = pad + lastIdx * xStep;
+  const lastY = h - pad - (today / max) * (h - pad * 2);
+  document.getElementById('spark-svg').innerHTML = `
+    <polyline fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>
+    <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3" fill="#6EE7B7"/>
+  `;
+}
+
+function renderTimeline() {
+  const events = state.pulse.activity.slice(0, 100);
+  if (!events.length) {
+    document.getElementById('timeline').innerHTML = `<div class="empty"><div class="e-emoji">📅</div>No activity in the last 7 days</div>`;
+    return;
+  }
+  document.getElementById('timeline').innerHTML = events.map(e => {
+    let icon, iconCls, text;
+    if (e.type === 'alert') {
+      const meta = ALERT_META[e.subtype] || { icon: '!', label: e.subtype };
+      icon = meta.icon;
+      iconCls = 'alert';
+      text = `<strong>${meta.label}</strong>${e.ro_number ? ` · RO #${e.ro_number}` : ''}${e.customer_name ? ` · ${escapeHtml(e.customer_name)}` : ''}`;
+    } else {
+      const map = { missed: { i: '📵', cls: 'miss', t: 'Missed call' }, inbound: { i: '📞', cls: '', t: 'Inbound call' }, outbound: { i: '↗', cls: 'out', t: 'Outbound call' } };
+      const m = map[e.subtype] || { i: '·', cls: '', t: e.subtype };
+      icon = m.i;
+      iconCls = 'call ' + m.cls;
+      text = `<strong>${m.t}</strong>${e.ro_number ? ` · RO #${e.ro_number}` : ''}${e.customer_name ? ` · ${escapeHtml(e.customer_name)}` : ''}`;
+    }
+    const tlMeta = e.ro_id ? `<span class="tl-meta">→ Open RO</span>` : '';
+    return `<div class="timeline-row" ${e.ro_id ? `style="cursor:pointer" onclick="openRO('${e.ro_id}')"` : ''}>
+      <div class="timeline-time">${fmt.ago(e.created_at)}</div>
+      <div class="timeline-icon ${iconCls}">${icon}</div>
+      <div class="timeline-text">${text}${tlMeta}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('timeline-sub').textContent = `${events.length} events · last 7 days`;
+}
+
+function renderFollowups() {
+  const list = state.pulse.decline_followups;
+  document.getElementById('followup-count').textContent = `${list.length} pending`;
+  if (!list.length) {
+    document.getElementById('followups').innerHTML = `<div class="empty" style="padding:30px 20px;"><div style="font-size:12px;color:var(--dim)">No declined-job followups pending — nice work.</div></div>`;
+    return;
+  }
+  document.getElementById('followups').innerHTML = list.map(f => `
+    <div class="followup-card">
+      <div class="followup-head">
+        <span class="followup-amount">${fmt.money(f.declined_amount, { dashOnZero: false })}</span>
+        <span class="followup-when">${fmt.ago(f.created_at)}</span>
+      </div>
+      <div class="followup-name">${escapeHtml(f.customer_name || '—')}</div>
+      <div class="followup-meta">RO #${f.ro_number || '—'} · ${escapeHtml([f.vehicle_year, f.vehicle_make, f.vehicle_model].filter(Boolean).join(' '))} · ${escapeHtml(f.service_writer || '—')}</div>
+      <div class="followup-actions">
+        ${f.ro_id ? `<button class="btn-mini primary" onclick="openRO('${f.ro_id}')">Open RO</button>` : ''}
+        <button class="btn-mini" onclick="markFollowed(${f.ro_id})">Mark followed up</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function markFollowed(roId) {
+  if (!roId) return;
+  await fetch(API + '/api/decline-followup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ro_id: roId }),
+  }).catch(() => {});
+  await refreshPulse();
+}
+
+/* ─── Modal ─────────────────────────────────────────────────────────────── */
 async function openRO(id) {
   try {
-    const data = await fetch(API + '/api/ros/' + id).then(r => r.json());
+    const data = await fetchJSON('/api/ros/' + id);
     const { ro, calls = [], slas = [] } = data;
     if (!ro) return;
     document.getElementById('modal-content').innerHTML = `
       <button class="modal-close" onclick="closeModal()">×</button>
       <div class="modal-head">
-        <div class="modal-customer">${ro.customer_name || 'Unknown customer'}</div>
-        <div class="modal-vehicle">${[ro.vehicle_year, ro.vehicle_make, ro.vehicle_model].filter(Boolean).join(' ') || 'Vehicle unknown'}</div>
+        <div class="modal-customer">${escapeHtml(ro.customer_name || 'Unknown customer')}</div>
+        <div class="modal-vehicle">${escapeHtml(fmt.vehicle(ro))}</div>
         <div class="modal-meta">
           <span class="modal-chip">RO #${ro.ro_number || '—'}</span>
-          ${ro.customer_phone ? `<span class="modal-chip">${fmtPhone(ro.customer_phone)}</span>` : ''}
+          ${ro.customer_phone ? `<span class="modal-chip">${fmt.phone(ro.customer_phone)}</span>` : ''}
           ${ro.mileage ? `<span class="modal-chip">${ro.mileage.toLocaleString()} mi</span>` : ''}
-          ${ro.service_writer ? `<span class="modal-chip">SW: ${ro.service_writer}</span>` : ''}
-          ${ro.status ? `<span class="modal-chip">${ro.status}</span>` : ''}
+          ${ro.service_writer ? `<span class="modal-chip">SW: ${escapeHtml(ro.service_writer)}</span>` : ''}
+          ${ro.status ? `<span class="modal-chip">${escapeHtml(ro.status)}</span>` : ''}
         </div>
       </div>
       ${slas.length ? `
         <div class="modal-section">
-          <h3>SLA Status</h3>
+          <h3>SLA Status (${slas.length})</h3>
           ${slas.map(s => `
-            <div class="sla-row">
+            <div class="kv-row">
               <div>
-                <div class="sla-name">${s.rule_name}</div>
-                <div class="sla-detail">${s.target_minutes} min target · triggered ${fmtTime(s.trigger_at)}</div>
+                <div class="kv-label">${escapeHtml(s.rule_name)}</div>
+                <div class="kv-detail">${s.target_minutes} min target · triggered ${fmt.ago(s.trigger_at)}</div>
               </div>
               <span class="sla-pill ${s.status === 'breached' ? 'breach' : s.status === 'warning' ? 'warn' : 'ok'}">${s.status}</span>
             </div>
@@ -429,12 +1131,12 @@ async function openRO(id) {
         <div class="modal-section">
           <h3>Calls (${calls.length})</h3>
           ${calls.map(c => `
-            <div class="sla-row">
+            <div class="kv-row">
               <div>
-                <div class="sla-name">${fmtPhone(c.external_number)}</div>
-                <div class="sla-detail">${c.direction || ''} · ${c.was_missed ? 'missed' : (c.duration_seconds || 0) + 's'} · ${fmtTime(c.started_at)}</div>
+                <div class="kv-label">${fmt.phone(c.external_number)}</div>
+                <div class="kv-detail">${c.direction || ''} · ${c.was_missed ? 'missed' : (c.duration_seconds || 0) + 's'} · ${fmt.ago(c.started_at)}</div>
               </div>
-              <span class="modal-chip">${c.internal_user || ''}</span>
+              <span class="modal-chip">${escapeHtml(c.internal_user || '')}</span>
             </div>
           `).join('')}
         </div>` : '<div class="modal-section"><h3>Calls</h3><div style="color:var(--dim);font-size:12px">No calls matched yet</div></div>'
@@ -442,10 +1144,10 @@ async function openRO(id) {
       <div class="modal-section">
         <h3>Financials</h3>
         <div class="modal-meta">
-          <span class="modal-chip">Total ${fmtMoney(ro.total)}</span>
-          <span class="modal-chip">Labor ${fmtMoney(ro.labor_total)}</span>
-          <span class="modal-chip">Parts ${fmtMoney(ro.parts_total)}</span>
-          <span class="modal-chip">Fees ${fmtMoney(ro.fees_total)}</span>
+          <span class="modal-chip">Total ${fmt.money(ro.total)}</span>
+          <span class="modal-chip">Labor ${fmt.money(ro.labor_total)}</span>
+          <span class="modal-chip">Parts ${fmt.money(ro.parts_total)}</span>
+          ${ro.fees_total ? `<span class="modal-chip">Fees ${fmt.money(ro.fees_total)}</span>` : ''}
           ${ro.gp_percent ? `<span class="modal-chip">GP ${ro.gp_percent}%</span>` : ''}
         </div>
       </div>
@@ -455,15 +1157,48 @@ async function openRO(id) {
     alert('Could not load RO details');
   }
 }
+function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
 
-function closeModal() {
-  document.getElementById('modal-bg').classList.remove('open');
+/* ─── Helpers ───────────────────────────────────────────────────────────── */
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
+function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+/* ─── Init ──────────────────────────────────────────────────────────────── */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('search-input').focus();
+  }
+});
+let searchTimer;
+document.getElementById('search-input').addEventListener('input', e => {
+  state.filters.search = e.target.value.trim();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => renderFloor(), 120);
+});
 
-fetchAll();
-setInterval(fetchAll, 15000);
+setTab(state.tab);
+refreshAll();
+startSSE();
+
+// Stale detector — if no event has come in 60s, mark connection stale
+setInterval(() => {
+  if (Date.now() - state.lastFetched > 60000 && state.conn === 'connected') {
+    setConn('stale');
+    refreshFloor();
+  }
+}, 15000);
+
+// Refresh advisor + pulse data every 60s regardless of SSE
+setInterval(() => {
+  if (state.tab === 'people') refreshPeople();
+  if (state.tab === 'pulse') refreshPulse();
+}, 60000);
 </script>
 
 </body>
