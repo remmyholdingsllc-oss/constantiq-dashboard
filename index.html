@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constant IQ — Live Shop Dashboard</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0F1419;
+    --bg-2: #0B0F13;
+    --panel: rgba(255,255,255,0.025);
+    --border: rgba(255,255,255,0.06);
+    --text: #E5E7EB;
+    --muted: #6B7280;
+    --dim: #4B5563;
+    --cyan: #67E8F9;
+    --teal: #6EE7B7;
+    --amber: #FCD34D;
+    --red: #FCA5A5;
+  }
+  html, body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at top right, rgba(34,211,238,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(0,255,180,0.03) 0%, transparent 60%);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'tnum';
+    min-height: 100vh;
+    letter-spacing: -0.011em;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(15,20,25,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 32px; height: 32px; }
+  .brand-name { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+  .brand-name span { color: var(--teal); font-weight: 500; }
+  .brand-sub { font-size: 10px; color: var(--muted); margin-top: 1px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .live { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 24px 28px 8px;
+  }
+  .stat {
+    padding: 16px 18px;
+    background: var(--panel);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 0.5px var(--border);
+  }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .stat-value { font-size: 28px; font-weight: 500; margin-top: 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .stat-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .stat-value.green { color: var(--teal); }
+  .stat-value.amber { color: var(--amber); }
+  .stat-value.red { color: var(--red); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 16px;
+    padding: 16px 28px 28px;
+  }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--panel);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 0.5px var(--border);
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .panel-title { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+  .panel-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .ro-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1.2fr 100px 110px 80px 28px;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s cubic-bezier(0.4,0,0.2,1);
+  }
+  .ro-row:hover { background: rgba(255,255,255,0.03); }
+  .ro-row:last-child { border-bottom: none; }
+
+  .ro-num { font-size: 11px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ro-customer { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ro-vehicle { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ro-phone { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .ro-total { font-size: 13px; color: var(--teal); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+
+  .ro-status {
+    font-size: 10px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+    letter-spacing: -0.005em; text-align: center; white-space: nowrap;
+  }
+  .ro-status.estimate { background: rgba(34,211,238,0.1); color: var(--cyan); }
+  .ro-status.work { background: rgba(110,231,183,0.1); color: var(--teal); }
+  .ro-status.complete { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .ro-status.unknown { background: rgba(255,255,255,0.04); color: var(--dim); }
+
+  .sla-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
+  }
+  .sla-pill.ok { background: rgba(110,231,183,0.1); color: var(--teal); }
+  .sla-pill.warn { background: rgba(252,211,77,0.12); color: var(--amber); }
+  .sla-pill.breach { background: rgba(252,165,165,0.12); color: var(--red); }
+  .sla-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .ro-chevron { color: var(--dim); font-size: 14px; }
+
+  .empty { padding: 60px 20px; text-align: center; color: var(--dim); font-size: 13px; }
+
+  /* Side panel — calls feed */
+  .call-row { padding: 14px 18px; border-bottom: 0.5px solid var(--border); }
+  .call-row:last-child { border-bottom: none; }
+  .call-head { display: flex; align-items: center; gap: 8px; }
+  .call-dir { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; letter-spacing: -0.005em; }
+  .call-dir.in { background: rgba(34,211,238,0.1); color: var(--cyan); }
+  .call-dir.out { background: rgba(110,231,183,0.1); color: var(--teal); }
+  .call-dir.miss { background: rgba(252,165,165,0.12); color: var(--red); }
+  .call-num { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .call-time { font-size: 10px; color: var(--dim); margin-left: auto; }
+  .call-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .call-link { font-size: 10px; color: var(--cyan); margin-top: 4px; cursor: pointer; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    z-index: 50;
+    align-items: flex-start; justify-content: center;
+    padding: 60px 20px 20px;
+    overflow-y: auto;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--bg-2);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 0.5px var(--border), 0 24px 60px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 720px;
+    overflow: hidden;
+  }
+  .modal-head { padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
+  .modal-customer { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+  .modal-vehicle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .modal-meta { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .modal-chip { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--text); font-variant-numeric: tabular-nums; }
+  .modal-section { padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
+  .modal-section:last-child { border-bottom: none; }
+  .modal-section h3 { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: transparent; border: none; color: var(--muted);
+    width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+  .modal { position: relative; }
+
+  .sla-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .sla-row:last-child { border-bottom: none; }
+  .sla-name { font-size: 13px; }
+  .sla-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#67E8F9"/>
+          <stop offset="100%" stop-color="#6EE7B7"/>
+        </linearGradient>
+      </defs>
+      <circle cx="40" cy="40" r="35" fill="none" stroke="url(#bg)" stroke-width="2.5"/>
+      <polyline points="8,40 20,40 24,30 32,54 38,24 46,44 60,40 72,40" fill="none" stroke="#F9FAFB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="72" cy="40" r="3.5" fill="#6EE7B7"/>
+    </svg>
+    <div>
+      <div class="brand-name">Constant <span>IQ</span></div>
+      <div class="brand-sub">Live Shop Dashboard</div>
+    </div>
+  </div>
+  <div class="live"><span class="live-dot"></span><span id="live-text">Connected</span></div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-label">Active ROs</div>
+    <div class="stat-value" id="stat-active">—</div>
+    <div class="stat-sub" id="stat-active-sub">in shop</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">SLAs On Track</div>
+    <div class="stat-value green" id="stat-ok">—</div>
+    <div class="stat-sub">within target</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">SLA Warnings</div>
+    <div class="stat-value amber" id="stat-warn">—</div>
+    <div class="stat-sub">approaching breach</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">SLA Breaches</div>
+    <div class="stat-value red" id="stat-breach">—</div>
+    <div class="stat-sub">over target</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Repair Orders</div>
+      <div class="panel-count" id="ro-count">—</div>
+    </div>
+    <div id="ro-list"><div class="empty">Loading…</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Recent Calls</div>
+      <div class="panel-count" id="call-count">—</div>
+    </div>
+    <div id="call-list"><div class="empty">Loading…</div></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const API = 'https://constantiq-server-production.up.railway.app';
+
+let lastROs = [];
+let lastCalls = [];
+let lastSLAs = [];
+
+async function fetchAll() {
+  try {
+    const [ros, calls, slas] = await Promise.all([
+      fetch(API + '/api/ros').then(r => r.json()),
+      fetch(API + '/api/calls').then(r => r.json()),
+      fetch(API + '/api/slas/active').then(r => r.json())
+    ]);
+    lastROs = ros.ros || [];
+    lastCalls = calls.calls || [];
+    lastSLAs = slas.active || [];
+    render();
+    document.getElementById('live-text').textContent = 'Connected · ' + new Date().toLocaleTimeString();
+  } catch (err) {
+    document.getElementById('live-text').textContent = 'Connection error';
+  }
+}
+
+function statusClass(status) {
+  if (!status) return 'unknown';
+  const s = status.toLowerCase();
+  if (s.includes('estimate')) return 'estimate';
+  if (s.includes('work') || s.includes('progress')) return 'work';
+  if (s.includes('complete') || s.includes('finalized')) return 'complete';
+  return 'unknown';
+}
+
+function fmtPhone(p) {
+  if (!p) return '';
+  const d = p.replace(/\D/g, '').slice(-10);
+  if (d.length !== 10) return p;
+  return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+}
+
+function fmtMoney(v) {
+  if (!v || v === '0.00') return '—';
+  const n = parseFloat(v);
+  return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function fmtTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  const now = new Date();
+  const diffMin = Math.floor((now - d) / 60000);
+  if (diffMin < 1) return 'just now';
+  if (diffMin < 60) return diffMin + 'm ago';
+  if (diffMin < 1440) return Math.floor(diffMin/60) + 'h ago';
+  return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+
+function slaForRO(roId) {
+  return lastSLAs.filter(s => s.ro_id === roId);
+}
+
+function slaPillForRO(roId) {
+  const slas = slaForRO(roId);
+  if (!slas.length) return '<span class="sla-pill ok"><span class="sla-dot"></span>OK</span>';
+  const breaches = slas.filter(s => s.status === 'breached').length;
+  const warns = slas.filter(s => s.status === 'warning').length;
+  if (breaches > 0) return `<span class="sla-pill breach"><span class="sla-dot"></span>${breaches} breach</span>`;
+  if (warns > 0) return `<span class="sla-pill warn"><span class="sla-dot"></span>${warns} warning</span>`;
+  return '<span class="sla-pill ok"><span class="sla-dot"></span>On track</span>';
+}
+
+function render() {
+  // Stats
+  const active = lastROs.filter(r => !/complete|finalized/i.test(r.status || '')).length;
+  document.getElementById('stat-active').textContent = active;
+  document.getElementById('stat-active-sub').textContent = lastROs.length + ' total';
+
+  const ok = lastSLAs.filter(s => s.status === 'active').length;
+  const warn = lastSLAs.filter(s => s.status === 'warning').length;
+  const breach = lastSLAs.filter(s => s.status === 'breached').length;
+  document.getElementById('stat-ok').textContent = ok;
+  document.getElementById('stat-warn').textContent = warn;
+  document.getElementById('stat-breach').textContent = breach;
+
+  // RO list
+  const roList = document.getElementById('ro-list');
+  document.getElementById('ro-count').textContent = lastROs.length + ' total';
+  if (!lastROs.length) {
+    roList.innerHTML = '<div class="empty">No repair orders yet. Open one in Tekmetric to populate.</div>';
+  } else {
+    roList.innerHTML = lastROs.map(ro => `
+      <div class="ro-row" onclick="openRO('${ro.id}')">
+        <div class="ro-num">#${ro.ro_number || '—'}</div>
+        <div>
+          <div class="ro-customer">${ro.customer_name || '—'}</div>
+          <div class="ro-phone">${fmtPhone(ro.customer_phone)}</div>
+        </div>
+        <div class="ro-vehicle">${[ro.vehicle_year, ro.vehicle_make, ro.vehicle_model].filter(Boolean).join(' ') || '—'}</div>
+        <div class="ro-status ${statusClass(ro.status)}">${ro.status || 'Unknown'}</div>
+        <div>${slaPillForRO(parseInt(ro.id))}</div>
+        <div class="ro-total">${fmtMoney(ro.total)}</div>
+        <div class="ro-chevron">›</div>
+      </div>
+    `).join('');
+  }
+
+  // Calls
+  const callList = document.getElementById('call-list');
+  document.getElementById('call-count').textContent = lastCalls.length + ' total';
+  if (!lastCalls.length) {
+    callList.innerHTML = '<div class="empty">No calls yet. Configure Dialpad webhooks to populate.</div>';
+  } else {
+    callList.innerHTML = lastCalls.slice(0, 30).map(c => {
+      const cls = c.was_missed ? 'miss' : (c.direction === 'inbound' ? 'in' : 'out');
+      const label = c.was_missed ? 'MISSED' : (c.direction === 'inbound' ? 'IN' : 'OUT');
+      const matched = c.ro_id ? `<div class="call-link">→ Matched to RO</div>` : '';
+      return `
+        <div class="call-row">
+          <div class="call-head">
+            <span class="call-dir ${cls}">${label}</span>
+            <span class="call-num">${fmtPhone(c.external_number)}</span>
+            <span class="call-time">${fmtTime(c.started_at)}</span>
+          </div>
+          <div class="call-meta">${c.internal_user || ''} ${c.duration_seconds ? '· ' + c.duration_seconds + 's' : ''}</div>
+          ${matched}
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+async function openRO(id) {
+  try {
+    const data = await fetch(API + '/api/ros/' + id).then(r => r.json());
+    const { ro, calls = [], slas = [] } = data;
+    if (!ro) return;
+    document.getElementById('modal-content').innerHTML = `
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-head">
+        <div class="modal-customer">${ro.customer_name || 'Unknown customer'}</div>
+        <div class="modal-vehicle">${[ro.vehicle_year, ro.vehicle_make, ro.vehicle_model].filter(Boolean).join(' ') || 'Vehicle unknown'}</div>
+        <div class="modal-meta">
+          <span class="modal-chip">RO #${ro.ro_number || '—'}</span>
+          ${ro.customer_phone ? `<span class="modal-chip">${fmtPhone(ro.customer_phone)}</span>` : ''}
+          ${ro.mileage ? `<span class="modal-chip">${ro.mileage.toLocaleString()} mi</span>` : ''}
+          ${ro.service_writer ? `<span class="modal-chip">SW: ${ro.service_writer}</span>` : ''}
+          ${ro.status ? `<span class="modal-chip">${ro.status}</span>` : ''}
+        </div>
+      </div>
+      ${slas.length ? `
+        <div class="modal-section">
+          <h3>SLA Status</h3>
+          ${slas.map(s => `
+            <div class="sla-row">
+              <div>
+                <div class="sla-name">${s.rule_name}</div>
+                <div class="sla-detail">${s.target_minutes} min target · triggered ${fmtTime(s.trigger_at)}</div>
+              </div>
+              <span class="sla-pill ${s.status === 'breached' ? 'breach' : s.status === 'warning' ? 'warn' : 'ok'}">${s.status}</span>
+            </div>
+          `).join('')}
+        </div>` : ''
+      }
+      ${calls.length ? `
+        <div class="modal-section">
+          <h3>Calls (${calls.length})</h3>
+          ${calls.map(c => `
+            <div class="sla-row">
+              <div>
+                <div class="sla-name">${fmtPhone(c.external_number)}</div>
+                <div class="sla-detail">${c.direction || ''} · ${c.was_missed ? 'missed' : (c.duration_seconds || 0) + 's'} · ${fmtTime(c.started_at)}</div>
+              </div>
+              <span class="modal-chip">${c.internal_user || ''}</span>
+            </div>
+          `).join('')}
+        </div>` : '<div class="modal-section"><h3>Calls</h3><div style="color:var(--dim);font-size:12px">No calls matched yet</div></div>'
+      }
+      <div class="modal-section">
+        <h3>Financials</h3>
+        <div class="modal-meta">
+          <span class="modal-chip">Total ${fmtMoney(ro.total)}</span>
+          <span class="modal-chip">Labor ${fmtMoney(ro.labor_total)}</span>
+          <span class="modal-chip">Parts ${fmtMoney(ro.parts_total)}</span>
+          <span class="modal-chip">Fees ${fmtMoney(ro.fees_total)}</span>
+          ${ro.gp_percent ? `<span class="modal-chip">GP ${ro.gp_percent}%</span>` : ''}
+        </div>
+      </div>
+    `;
+    document.getElementById('modal-bg').classList.add('open');
+  } catch (err) {
+    alert('Could not load RO details');
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+fetchAll();
+setInterval(fetchAll, 15000);
+</script>
+
+</body>
+</html>
