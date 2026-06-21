@@ -370,6 +370,164 @@ header {
 .followup-meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
 .followup-actions { display: flex; gap: 6px; }
 
+/* ─── Prompts tab ─ */
+.prompts-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  height: calc(100vh - 200px);
+  min-height: 500px;
+}
+@media (max-width: 900px) { .prompts-grid { grid-template-columns: 1fr; height: auto; } }
+.prompts-list {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border);
+  overflow-y: auto;
+}
+.prompts-list::-webkit-scrollbar { width: 6px; }
+.prompts-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+.prompt-list-section {
+  padding: 8px 12px; font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500;
+  border-bottom: 0.5px solid var(--border); background: var(--panel-2);
+}
+.prompt-list-item {
+  padding: 11px 14px; border-bottom: 0.5px solid var(--border);
+  cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  transition: background 0.12s;
+}
+.prompt-list-item:hover { background: var(--panel-2); }
+.prompt-list-item.active { background: var(--cyan-bg); color: var(--cyan); }
+.prompt-list-name { font-weight: 500; }
+.prompt-list-version {
+  font-size: 10px; background: var(--panel-2); padding: 2px 7px; border-radius: 999px;
+  color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.prompt-list-item.active .prompt-list-version { background: rgba(34,211,238,0.15); color: var(--cyan); }
+.prompt-editor {
+  background: var(--panel); border-radius: 12px;
+  box-shadow: inset 0 0 0 0.5px var(--border);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.prompt-editor-head {
+  padding: 14px 18px; border-bottom: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.prompt-editor-title { font-size: 14px; font-weight: 500; }
+.prompt-editor-meta { font-size: 11px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.prompt-version-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.version-pill {
+  font-size: 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--panel-2); color: var(--text-2);
+  cursor: pointer; user-select: none;
+  font-variant-numeric: tabular-nums; border: 0.5px solid var(--border);
+}
+.version-pill:hover { background: var(--border-strong); }
+.version-pill.active { background: var(--teal-bg); color: var(--teal); border-color: rgba(110,231,183,0.3); }
+.version-pill.viewing { box-shadow: 0 0 0 1px var(--cyan); }
+.prompt-editor-body {
+  flex: 1; display: flex; flex-direction: column;
+  padding: 14px 18px; gap: 10px; overflow: hidden;
+}
+.prompt-textarea {
+  flex: 1; background: var(--bg-2);
+  border: 0.5px solid var(--border); border-radius: 8px;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; line-height: 1.55; padding: 12px 14px;
+  resize: none; outline: none; min-height: 200px;
+}
+.prompt-textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,0.1); }
+.prompt-fields-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.prompt-field { flex: 1; min-width: 180px; }
+.prompt-field-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin-bottom: 4px; display: block; }
+.prompt-field input {
+  width: 100%;
+  background: var(--bg-2); border: 0.5px solid var(--border);
+  border-radius: 6px; color: var(--text);
+  font-family: inherit; font-size: 12px; padding: 7px 10px; outline: none;
+}
+.prompt-field input:focus { border-color: var(--cyan); }
+.prompt-actions {
+  display: flex; gap: 8px; padding: 12px 18px;
+  border-top: 0.5px solid var(--border); background: var(--panel-2);
+  flex-wrap: wrap; align-items: center;
+}
+.prompt-actions .spacer { flex: 1; }
+.btn {
+  font-size: 12px; padding: 7px 14px; border-radius: 6px;
+  border: 0.5px solid var(--border); background: var(--panel);
+  color: var(--text); cursor: pointer; font-weight: 500; transition: all 0.12s;
+}
+.btn:hover { background: var(--panel-2); border-color: var(--border-strong); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary { background: var(--teal); color: var(--bg-2); border-color: var(--teal); font-weight: 500; }
+.btn.primary:hover { background: #4FD1A8; border-color: #4FD1A8; }
+.btn.danger { color: var(--red); }
+.btn.danger:hover { background: var(--red-bg); border-color: rgba(252,165,165,0.3); }
+.test-run-panel {
+  display: none;
+  padding: 12px 18px; border-top: 0.5px solid var(--border);
+  background: var(--bg-2);
+}
+.test-run-panel.open { display: block; }
+.test-run-panel textarea {
+  width: 100%;
+  background: var(--panel); border: 0.5px solid var(--border);
+  border-radius: 6px; color: var(--text);
+  font-family: ui-monospace, monospace; font-size: 12px;
+  padding: 10px; margin-top: 6px; resize: vertical; outline: none; min-height: 60px;
+}
+.test-output {
+  margin-top: 10px; padding: 12px;
+  background: var(--panel); border-radius: 6px;
+  border: 0.5px solid var(--border);
+  font-family: ui-monospace, monospace; font-size: 12px;
+  white-space: pre-wrap; line-height: 1.55;
+  max-height: 300px; overflow-y: auto;
+}
+
+/* ─── Action items + Contact history ─ */
+.action-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 0.5px solid var(--border); }
+.action-item:last-child { border-bottom: none; }
+.action-item.done { opacity: 0.4; }
+.action-checkbox {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer; flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s;
+}
+.action-checkbox:hover { border-color: var(--teal); }
+.action-checkbox.done { background: var(--teal); border-color: var(--teal); color: var(--bg-2); font-weight: 700; font-size: 12px; }
+.action-body { flex: 1; min-width: 0; }
+.action-title { font-size: 13px; font-weight: 500; }
+.action-title.done { text-decoration: line-through; }
+.action-detail { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.action-meta { font-size: 10px; color: var(--dim); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.action-priority { font-size: 9px; padding: 2px 7px; border-radius: 999px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; flex-shrink: 0; }
+.action-priority.p1 { background: var(--red-bg); color: var(--red); }
+.action-priority.p2 { background: var(--cyan-bg); color: var(--cyan); }
+.action-priority.p3 { background: var(--panel-2); color: var(--muted); }
+.action-add { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+.action-add input {
+  flex: 1;
+  background: var(--bg-2); border: 0.5px solid var(--border);
+  border-radius: 6px; color: var(--text);
+  padding: 7px 10px; font-size: 12px; outline: none; font-family: inherit;
+}
+.action-add input:focus { border-color: var(--teal); }
+.history-row { display: grid; grid-template-columns: 80px 24px 1fr; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+.history-row:last-child { border-bottom: none; }
+.history-when { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.history-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; background: var(--panel-2); }
+.history-icon.call { background: var(--cyan-bg); }
+.history-icon.alert { background: var(--red-bg); }
+.history-text { font-size: 12px; color: var(--text-2); padding-top: 2px; }
+.history-text strong { color: var(--text); font-weight: 500; }
+
 /* ─── Modal ─────────────────────────────────────────────────────────────── */
 .modal-bg {
   display: none; position: fixed; inset: 0;
@@ -455,6 +613,9 @@ header {
   <button class="tab" data-tab="pulse">
     Pulse
   </button>
+  <button class="tab" data-tab="prompts">
+    Prompts
+  </button>
 </nav>
 
 <!-- ═══════════════════ FLOOR TAB ═══════════════════ -->
@@ -539,6 +700,25 @@ header {
         <div class="empty" style="padding:30px 20px;">
           <div style="font-size:12px;color:var(--dim)">No declined-job followups pending</div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PROMPTS TAB ═══════════════════ -->
+<div class="tab-panel" id="panel-prompts">
+  <div class="section-head">
+    <div class="section-title">Prompt Manager</div>
+    <div class="section-sub">Edit AI prompts. Active version is what the extension uses right now.</div>
+  </div>
+  <div class="prompts-grid">
+    <div class="prompts-list" id="prompts-list">
+      <div class="empty"><div class="e-emoji">⏳</div>Loading prompts…</div>
+    </div>
+    <div class="prompt-editor" id="prompt-editor">
+      <div class="empty" style="padding: 80px 20px;">
+        <div class="e-emoji">📝</div>
+        Pick a prompt on the left to edit.
       </div>
     </div>
   </div>
@@ -743,6 +923,7 @@ function setTab(name) {
   if (name === 'people') renderPeople();
   if (name === 'pulse') renderPulse();
   if (name === 'floor') renderFloor();
+  if (name === 'prompts') refreshPrompts();
 }
 
 /* ─── FLOOR rendering ─────────────────────────────────────────────────────── */
@@ -1094,6 +1275,274 @@ async function markFollowed(roId) {
   await refreshPulse();
 }
 
+/* ─── PROMPTS rendering ─ */
+let promptState = { groups: [], selected: null, viewingVersion: null, dirty: false };
+
+async function refreshPrompts() {
+  try {
+    const d = await fetchJSON('/api/prompts');
+    promptState.groups = d.groups || [];
+    renderPromptsList();
+    if (!promptState.selected && promptState.groups[0]) {
+      selectPrompt(promptState.groups[0].slug, promptState.groups[0].role);
+    }
+  } catch (err) {
+    document.getElementById('prompts-list').innerHTML = `<div class="empty"><div class="e-emoji">⚠️</div>${err.message}</div>`;
+  }
+}
+
+function renderPromptsList() {
+  const groups = promptState.groups;
+  if (!groups.length) {
+    document.getElementById('prompts-list').innerHTML = `<div class="empty"><div class="e-emoji">📝</div>No prompts yet.</div>`;
+    return;
+  }
+  const byCat = {};
+  for (const g of groups) {
+    const cat = g.slug.includes('.') ? g.slug.split('.')[0] : 'core';
+    (byCat[cat] = byCat[cat] || []).push(g);
+  }
+  const order = ['core','smart','diag','call'];
+  const cats = Object.keys(byCat).sort((a,b) => (order.indexOf(a) === -1 ? 99 : order.indexOf(a)) - (order.indexOf(b) === -1 ? 99 : order.indexOf(b)));
+  const labels = { core: 'Core', smart: 'Smart tab', diag: 'Diag tab', call: 'Call scripts' };
+  let html = '';
+  for (const cat of cats) {
+    html += `<div class="prompt-list-section">${labels[cat] || cat}</div>`;
+    for (const g of byCat[cat]) {
+      const active = g.versions.find(v => v.is_active);
+      const isSelected = promptState.selected && promptState.selected.slug === g.slug && promptState.selected.role === g.role;
+      const displayName = g.slug + (g.role === 'user_template' ? ' (template)' : '');
+      html += `<div class="prompt-list-item ${isSelected ? 'active' : ''}" data-slug="${escapeAttr(g.slug)}" data-role="${escapeAttr(g.role)}">
+        <div class="prompt-list-name">${escapeHtml(displayName)}</div>
+        <span class="prompt-list-version">v${active ? active.version : '?'}</span>
+      </div>`;
+    }
+  }
+  document.getElementById('prompts-list').innerHTML = html;
+  document.querySelectorAll('.prompt-list-item').forEach(el => {
+    el.addEventListener('click', () => selectPrompt(el.dataset.slug, el.dataset.role));
+  });
+}
+
+function selectPrompt(slug, role) {
+  if (promptState.dirty && !confirm('You have unsaved changes. Discard?')) return;
+  const group = promptState.groups.find(g => g.slug === slug && g.role === role);
+  if (!group) return;
+  promptState.selected = { slug, role };
+  promptState.viewingVersion = group.versions.find(v => v.is_active) || group.versions[0];
+  promptState.dirty = false;
+  renderPromptEditor();
+  renderPromptsList();
+}
+
+function renderPromptEditor() {
+  const sel = promptState.selected;
+  const group = sel ? promptState.groups.find(g => g.slug === sel.slug && g.role === sel.role) : null;
+  if (!group) {
+    document.getElementById('prompt-editor').innerHTML = `<div class="empty" style="padding: 80px 20px;"><div class="e-emoji">📝</div>Pick a prompt on the left to edit.</div>`;
+    return;
+  }
+  const v = promptState.viewingVersion || group.versions[0];
+  const isActive = !!v.is_active;
+  document.getElementById('prompt-editor').innerHTML = `
+    <div class="prompt-editor-head">
+      <div>
+        <div class="prompt-editor-title">${escapeHtml(group.slug)} <span style="color:var(--muted);font-weight:400">/ ${escapeHtml(group.role)}</span></div>
+        <div class="prompt-editor-meta">v${v.version} · ${escapeHtml(v.created_by || '?')} · ${fmt.ago(v.created_at)} ${isActive ? '· ACTIVE' : ''}</div>
+      </div>
+      <div class="prompt-version-pills">
+        ${group.versions.map(ver => `<div class="version-pill ${ver.is_active ? 'active' : ''} ${ver.id === v.id ? 'viewing' : ''}" onclick="viewVersion(${ver.id})">v${ver.version}</div>`).join('')}
+      </div>
+    </div>
+    <div class="prompt-editor-body">
+      <div class="prompt-fields-row">
+        <div class="prompt-field"><label class="prompt-field-label">Notes / changelog</label>
+          <input type="text" id="prompt-notes" placeholder="Why this version" value="${escapeAttr(v.notes || '')}" oninput="promptState.dirty = true">
+        </div>
+        <div class="prompt-field"><label class="prompt-field-label">Model override</label>
+          <input type="text" id="prompt-model" placeholder="claude-sonnet-4-20250514" value="${escapeAttr(v.model || '')}" oninput="promptState.dirty = true">
+        </div>
+        <div class="prompt-field" style="max-width: 130px;"><label class="prompt-field-label">Max tokens</label>
+          <input type="number" id="prompt-tokens" placeholder="800" value="${v.max_tokens || ''}" oninput="promptState.dirty = true">
+        </div>
+      </div>
+      <textarea class="prompt-textarea" id="prompt-body" oninput="promptState.dirty = true">${escapeHtml(v.body || '')}</textarea>
+    </div>
+    <div class="prompt-actions">
+      <button class="btn" onclick="toggleTestRun()">Test run</button>
+      <div class="spacer"></div>
+      ${!isActive ? `<button class="btn" onclick="activateVersion(${v.id})">Activate this version</button>` : ''}
+      <button class="btn" onclick="saveDraft(false)">Save draft</button>
+      <button class="btn primary" onclick="saveDraft(true)">Save &amp; activate</button>
+    </div>
+    <div class="test-run-panel" id="test-run-panel">
+      <div class="prompt-field-label">Test user message</div>
+      <textarea id="test-user-input" placeholder="Paste a sample user message..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+        <button class="btn primary" onclick="runTest()">Run</button>
+        <span id="test-status" style="font-size:11px;color:var(--muted);"></span>
+      </div>
+      <div class="test-output" id="test-output" style="display:none;"></div>
+    </div>
+  `;
+}
+
+function viewVersion(id) {
+  if (promptState.dirty && !confirm('Discard unsaved changes?')) return;
+  const sel = promptState.selected;
+  const group = promptState.groups.find(g => g.slug === sel.slug && g.role === sel.role);
+  const v = group.versions.find(x => x.id === id);
+  if (v) { promptState.viewingVersion = v; promptState.dirty = false; renderPromptEditor(); }
+}
+
+async function activateVersion(id) {
+  await fetch(API + '/api/prompts/version/' + id + '/activate', { method: 'POST' }).catch(() => {});
+  await refreshPrompts();
+}
+
+async function saveDraft(activate) {
+  const sel = promptState.selected;
+  if (!sel) return;
+  const body = document.getElementById('prompt-body').value;
+  const notes = document.getElementById('prompt-notes').value.trim();
+  const model = document.getElementById('prompt-model').value.trim();
+  const max_tokens = Number(document.getElementById('prompt-tokens').value) || null;
+  const r = await fetch(API + '/api/prompts/' + sel.slug + '/' + sel.role, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ body, notes: notes || null, model: model || null, max_tokens, activate: !!activate }),
+  });
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    alert('Save failed: ' + (err.error || r.status));
+    return;
+  }
+  promptState.dirty = false;
+  await refreshPrompts();
+}
+
+function toggleTestRun() { document.getElementById('test-run-panel').classList.toggle('open'); }
+
+async function runTest() {
+  const body = document.getElementById('prompt-body').value;
+  const userMsg = document.getElementById('test-user-input').value;
+  const model = document.getElementById('prompt-model').value.trim();
+  const max_tokens = Number(document.getElementById('prompt-tokens').value) || null;
+  const status = document.getElementById('test-status');
+  const output = document.getElementById('test-output');
+  status.textContent = 'Running...';
+  output.style.display = 'none';
+  const r = await fetch(API + '/api/ai/test-run', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system: body, user: userMsg, model: model || undefined, max_tokens: max_tokens || undefined }),
+  });
+  const data = await r.json();
+  status.textContent = '';
+  output.style.display = 'block';
+  if (data.ok) {
+    output.textContent = data.text + (data.usage ? `\n\n—\n${data.usage.input_tokens} in / ${data.usage.output_tokens} out tokens` : '');
+  } else {
+    output.textContent = 'Error: ' + (data.error || r.status);
+  }
+}
+
+/* ─── Action items + Contact history ─ */
+async function loadActionItems(roId, containerId) {
+  try {
+    const data = await fetchJSON('/api/ros/' + roId + '/action-items');
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const items = data.items || [];
+    const open = items.filter(i => i.status === 'open' || i.status === 'in_progress');
+    const done = items.filter(i => i.status === 'done' || i.status === 'dismissed');
+    el.innerHTML = `
+      ${open.length === 0 && done.length === 0 ? '<div style="font-size:11px;color:var(--dim);padding:10px 0">No action items yet</div>' : ''}
+      ${open.map(actionRowHtml).join('')}
+      ${done.length ? `<details style="margin-top:8px;"><summary style="font-size:10px;color:var(--muted);cursor:pointer;padding:6px 0;">Show ${done.length} completed</summary>${done.map(actionRowHtml).join('')}</details>` : ''}
+      <div class="action-add">
+        <input type="text" id="action-input-${roId}" placeholder="Add an action item..." onkeydown="if(event.key==='Enter')addActionItem(${roId})">
+        <button class="btn primary" onclick="addActionItem(${roId})">Add</button>
+      </div>
+    `;
+  } catch (err) {
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = `<div style="font-size:11px;color:var(--dim);padding:10px 0">Could not load action items</div>`;
+  }
+}
+
+function actionRowHtml(item) {
+  const done = item.status === 'done' || item.status === 'dismissed';
+  const cls = done ? 'done' : '';
+  const pri = item.priority === 1 ? 'p1' : item.priority === 3 ? 'p3' : 'p2';
+  const priLabel = item.priority === 1 ? 'URGENT' : item.priority === 3 ? 'low' : '';
+  const due = item.due_at ? ` · due ${fmt.ago(item.due_at)}` : '';
+  return `<div class="action-item ${cls}">
+    <div class="action-checkbox ${done ? 'done' : ''}" onclick="toggleActionItem(${item.id}, '${done ? 'open' : 'done'}')">${done ? '✓' : ''}</div>
+    <div class="action-body">
+      <div class="action-title ${cls}">${escapeHtml(item.title)}</div>
+      ${item.detail ? `<div class="action-detail">${escapeHtml(item.detail)}</div>` : ''}
+      <div class="action-meta">
+        ${item.source === 'auto' ? 'auto' : (item.assigned_to || 'manual')} · ${fmt.ago(item.created_at)}${due}
+        ${done && item.completed_at ? ` · done ${fmt.ago(item.completed_at)}` : ''}
+      </div>
+    </div>
+    ${priLabel ? `<span class="action-priority ${pri}">${priLabel}</span>` : ''}
+  </div>`;
+}
+
+async function toggleActionItem(id, status) {
+  await fetch(API + '/api/action-items/' + id + '/status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status, advisor: 'dashboard' }),
+  }).catch(() => {});
+  const open = document.querySelector('.modal-bg.open');
+  if (open) {
+    const idMatch = open.querySelector('[id^="action-items-"]');
+    if (idMatch) loadActionItems(idMatch.id.replace('action-items-', ''), idMatch.id);
+  }
+}
+
+async function addActionItem(roId) {
+  const input = document.getElementById('action-input-' + roId);
+  const title = input.value.trim();
+  if (!title) return;
+  await fetch(API + '/api/ros/' + roId + '/action-items', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, advisor: 'dashboard' }),
+  }).catch(() => {});
+  input.value = '';
+  loadActionItems(roId, 'action-items-' + roId);
+}
+
+async function loadContactHistory(roId, containerId) {
+  try {
+    const data = await fetchJSON('/api/ros/' + roId + '/contact-history');
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const events = data.events || [];
+    if (!events.length) {
+      el.innerHTML = '<div style="font-size:11px;color:var(--dim);padding:10px 0">No contact events yet</div>';
+      return;
+    }
+    el.innerHTML = events.map(e => {
+      const isCall = e.event_type === 'call';
+      const icon = isCall ? (e.subtype === 'missed' ? '📵' : e.subtype === 'outbound' ? '↗' : '📞') : '⚠️';
+      const cls = isCall ? 'call' : 'alert';
+      return `<div class="history-row">
+        <div class="history-when">${fmt.ago(e.occurred_at)}</div>
+        <div class="history-icon ${cls}">${icon}</div>
+        <div class="history-text"><strong>${escapeHtml(e.summary || e.subtype)}</strong>${e.handled_by ? ` · ${escapeHtml(e.handled_by)}` : ''}</div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = '<div style="font-size:11px;color:var(--dim);padding:10px 0">Could not load contact history</div>';
+  }
+}
+
 /* ─── Modal ─────────────────────────────────────────────────────────────── */
 async function openRO(id) {
   try {
@@ -1127,6 +1576,14 @@ async function openRO(id) {
           `).join('')}
         </div>` : ''
       }
+      <div class="modal-section">
+        <h3>Action Items</h3>
+        <div id="action-items-${ro.id}"><div style="font-size:11px;color:var(--dim);padding:10px 0">Loading…</div></div>
+      </div>
+      <div class="modal-section">
+        <h3>Contact History</h3>
+        <div id="contact-history-${ro.id}"><div style="font-size:11px;color:var(--dim);padding:10px 0">Loading…</div></div>
+      </div>
       ${calls.length ? `
         <div class="modal-section">
           <h3>Calls (${calls.length})</h3>
@@ -1153,6 +1610,9 @@ async function openRO(id) {
       </div>
     `;
     document.getElementById('modal-bg').classList.add('open');
+    // Lazy-load the action items + contact history (separate endpoints)
+    loadActionItems(ro.id, 'action-items-' + ro.id);
+    loadContactHistory(ro.id, 'contact-history-' + ro.id);
   } catch (err) {
     alert('Could not load RO details');
   }
